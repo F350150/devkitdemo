@@ -39,9 +39,13 @@
 
 4. 运行demo
 
+   文件名通过命令行参数传入，运行模式通过标准输入传入。模式值：1（压缩）、2（解压）、3（多文件压缩）、4（多文件解压）、5（多文件字典压缩）。
+
    ```shell
-    ./zstd_demo file // 指定文件
-    args // 1：压缩 2：解压 3：多进程压缩 4：多进程解压 5：多进程字典压缩
+   # 压缩文件
+   printf '1\n' | ./zstd_demo input.txt
+   # 解压到内存
+   printf '2\n' | ./zstd_demo input.txt.zst
    ```
 
 5. 清理demo

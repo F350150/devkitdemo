@@ -50,9 +50,9 @@ int TestDgetrf(double* a, int* ipiv, const int m, const int n, const int lda)
 	dgetrf_(&m, &n, a, &lda, ipiv, &info);
 	if (info != 0)
 	{
-		if (info > 0)
+		if (info < 0)
 		{
-			printf("Error: The value of the -%d-th parameter is invalid.", info);
+			printf("Error: The value of the %d-th parameter is invalid.", -info);
 		}
 		else
 		{
@@ -79,9 +79,9 @@ int TestDgetri(double* a, const int* ipiv, const int n, const int lda)
 	dgetri_(&n, a, &lda, ipiv, &qwork, &lwork, &info);
 	if (info != 0)
 	{
-		if (info > 0)
+		if (info < 0)
 		{
-			printf("Error: The value of the -%d-th parameter is invalid.", info);
+			printf("Error: The value of the %d-th parameter is invalid.", -info);
 		}
 		else
 		{
@@ -96,9 +96,9 @@ int TestDgetri(double* a, const int* ipiv, const int n, const int lda)
 	free(work);
 	if (info != 0)
 	{
-		if (info > 0)
+		if (info < 0)
 		{
-			printf("Error: The value of the -%d-th parameter is invalid.", info);
+			printf("Error: The value of the %d-th parameter is invalid.", -info);
 		}
 		else
 		{
@@ -144,11 +144,12 @@ int main()
 	printf("dgetrf --> Matrix A:\n");
 	PrintArray(a, m, n);
 
-	if (TestDgetri(a, ipiv, n, lda) == 0)
+	int ret = TestDgetri(a, ipiv, n, lda);
+	if (ret == 0)
 	{
 		printf("dgetri --> Matrix A:\n");
 		PrintArray(a, m, n);
 	}
 	MPI_Finalize();
-	return EXIT_SUCCESS;
+	return ret == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }

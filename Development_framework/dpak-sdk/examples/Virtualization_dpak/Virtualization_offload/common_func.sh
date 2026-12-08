@@ -96,11 +96,11 @@ get_user_connect_info_port(){
     while true; do
         echo -n "Input your ${type} port: "
         read -r PORT
-        if [[ ! "${PORT}" =~ ^[1-9]+$ ]];then
+        if [[ ! "${PORT}" =~ ^[1-9][0-9]{0,4}$ ]];then
             echo "The enter port is invalid."
             continue
         fi
-        if [[ ${PORT} -gt 66535 ]] || [[ ${PORT} -lt 0 ]];then
+        if [[ ${PORT} -gt 65535 ]] || [[ ${PORT} -lt 1 ]];then
             echo "Enter the correct port number. The port number cannot be greater than 65535"
             continue
         fi

@@ -13,7 +13,7 @@ English | [简体中文](README.md)
 [Reference](https://support.huaweicloud.com/cg-hyperscan-kunpengaccel/kunpengaccel_hyperscan_02_0001.html)
 compile the source code dynamic library: -DBUILD_SHARED_LIBS=ON
 
-2. Or install **kunpeng-gpc** and **kunpeng-gpc-devle** SDK
+2. Or install **kunpeng-gpc** and **kunpeng-gpc-devel** SDK
 
 ## Guidance
 

@@ -23,7 +23,7 @@ English | [简体中文](README.md)
 2. Switch to the project root path.
 
    ```shell
-   cd ./devkitdemo/Development_framework/hpc-sdk/examples/examples/helloworld/
+   cd ./devkitdemo/Development_framework/hpc-sdk/examples/helloworld/
    ```
 
 3. Compile the demo.

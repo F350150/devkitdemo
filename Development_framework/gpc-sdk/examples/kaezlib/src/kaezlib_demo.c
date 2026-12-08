@@ -569,12 +569,12 @@ static void extract_content_block(union block *archive_buffer, unsigned int *fil
     }
 }
 
-void extract(char *archive_name)
+int extract(char *archive_name)
 {
     g_archive_ptr = fopen(archive_name, "rb");
     if (g_archive_ptr == NULL) {
         printf("open archive %s failed!", archive_name);
-        return;
+        return 1;
     }
     union block archive_buffer;
     g_now_block = HEAD_BLOCK;
@@ -601,7 +601,9 @@ void extract(char *archive_name)
             extract_content_block(&archive_buffer, &file_size);
         }
     }
-    fclose(g_archive_ptr);
+    int read_failed = ferror(g_archive_ptr);
+    int close_failed = fclose(g_archive_ptr);
+    return (read_failed || close_failed) ? 1 : 0;
 }
 
 int decompress_gzip_to_file(char *file)
@@ -653,7 +655,9 @@ int decompress_gzip_to_file(char *file)
 static int main_extract()
 {
     if (g_use_compress_program) {
-        decompress_gzip_to_file(g_archive_name);
+        if (decompress_gzip_to_file(g_archive_name) != 0) {
+            return 1;
+        }
         char *suffix = strrchr(g_archive_name, '.');
         if (suffix == NULL) {
             printf("kaezip: Nonstandard archive name\n");
@@ -661,11 +665,12 @@ static int main_extract()
         }
         *suffix = '\0';
     }
-    extract(g_archive_name);
-    if (g_use_compress_program) {
-        remove(g_archive_name);
+    int status = extract(g_archive_name);
+    if (g_use_compress_program && remove(g_archive_name) != 0) {
+        perror("kaezip: remove archive failed");
+        return 1;
     }
-    return 0;
+    return status;
 }
 
 int main(int argc, char **argv)
@@ -716,7 +721,8 @@ int main(int argc, char **argv)
     }
     if (g_extract_flag) {
         if (main_extract() != 0) {
-            return 0;
+            free(g_archive_name);
+            return EXIT_FAILURE;
         }
     }
     free(g_archive_name);

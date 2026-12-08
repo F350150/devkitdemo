@@ -23,7 +23,7 @@
 2. 切入到项目根路径
 
    ```shell
-   cd ./devkitdemo/Development_framework/hpc-sdk/examples/examples/helloworld/
+   cd ./devkitdemo/Development_framework/hpc-sdk/examples/helloworld/
    ```
 
 3. 编译demo

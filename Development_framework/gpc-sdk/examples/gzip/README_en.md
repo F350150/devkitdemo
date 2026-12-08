@@ -10,7 +10,7 @@ English | [简体中文](README.md)
    
 [Download Gzip](https://github.com/kunpengcompute/gzip)
 [Reference](https://github.com/kunpengcompute/gzip)
-2. Or install **kunpeng-gpc** and **kunpeng-gpc-devle** SDK
+2. Or install **kunpeng-gpc** and **kunpeng-gpc-devel** SDK
 
 ## Guidance
 1. run gzip

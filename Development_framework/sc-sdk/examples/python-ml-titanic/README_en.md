@@ -20,7 +20,7 @@ This demo is a secure computing high-level language application that uses the Py
 1. Obtain the code.
 
     ```shell
-    git clone https://github.com/kunpengcompute/devkitdemo.git
+    git clone --branch devkitdemo-23.0.1 https://github.com/kunpengcompute/devkitdemo.git
     ```
 
 2. Go to the project root directory.

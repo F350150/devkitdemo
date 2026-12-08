@@ -10,7 +10,7 @@
 [KAEZlib下载地址](https://gitee.com/kunpengcompute/KAE/tree/kae2/KAEZlib)
 [编译参考](https://gitee.com/kunpengcompute/KAE/blob/kae2/README.md)
 
-2. Or install **kunpeng-gpc** and **kunpeng-gpc-devle** SDK
+2. Or install **kunpeng-gpc** and **kunpeng-gpc-devel** SDK
 
 ## 使用教程
 

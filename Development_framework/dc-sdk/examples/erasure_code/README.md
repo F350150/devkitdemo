@@ -10,12 +10,12 @@
 ## 使用教程
 步骤1. 获取代码。
 ```sh
-$ git clone https://github.com/kunpengcompute/devkitdemo.git
+$ git clone --branch devkitdemo-23.0.1 https://github.com/kunpengcompute/devkitdemo.git
 ```
 
 步骤2. 切入到Demo根路径。
 ```sh
-$ cd ./devkitdemo/Development_framework/dc-sdk/examples/erausre_code
+$ cd ./devkitdemo/Development_framework/dc-sdk/examples/erasure_code
 ```
 
 步骤3. 编译Demo。

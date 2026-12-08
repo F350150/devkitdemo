@@ -106,8 +106,16 @@ int main()
 	 * In the second case, A is a k*n general matrix.
 	 */
 	cblas_ssyrk(CblasColMajor, CblasUpper, CblasNoTrans, n, k, alpha, c, lda, beta, d, ldc);
-	printf("cblas_ssyrk --> Output matrix C(3*3):\n");
-	PrintMatrix(m, n, c);
+	/* SYRK updates only the upper triangle. Mirror it for display. */
+	for (int i = 0; i < n; i++)
+	{
+		for (int j = 0; j < i; j++)
+		{
+			d[j * ldc + i] = d[i * ldc + j];
+		}
+	}
+	printf("cblas_ssyrk --> Output matrix D(3*3):\n");
+	PrintMatrix(n, n, d);
 	MPI_Finalize();
 	return EXIT_SUCCESS;
 }

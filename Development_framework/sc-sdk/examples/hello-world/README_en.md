@@ -59,5 +59,5 @@ This demo is a simple secure computing application, including CA and TA, contain
 
    Run the demo:
    ```shell
-   /vendor/bin/hello_world
+   /vendor/bin/hello-world
    ```

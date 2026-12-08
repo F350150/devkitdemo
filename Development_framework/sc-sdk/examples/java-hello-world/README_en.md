@@ -20,7 +20,7 @@ This demo is a simple high-level language application for secure computing. It s
 1. Obtain the code.
 
    ```shell
-   git clone https://github.com/kunpengcompute/devkitdemo.git
+   git clone --branch devkitdemo-23.0.1 https://github.com/kunpengcompute/devkitdemo.git
    ```
 
 2. Go to the project root directory.

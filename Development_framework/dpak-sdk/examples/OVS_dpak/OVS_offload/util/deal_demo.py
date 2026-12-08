@@ -57,7 +57,7 @@ class DealDemo:
             num_2 = re.findall(r'\d+',nums_2[0])[0]
         else:
             return status, check_result
-        if num_2 > num_1:
+        if int(num_2) > int(num_1):
             check_result = 'ICMP protocol offload successfully executed.'
             status = True
         return status, check_result

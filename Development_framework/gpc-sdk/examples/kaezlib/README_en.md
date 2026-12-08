@@ -12,7 +12,7 @@ English | [简体中文](README.md)
 [Download KAEZlib](https://gitee.com/kunpengcompute/KAE/tree/kae2/KAEZlib)
 [Reference](https://gitee.com/kunpengcompute/KAE/blob/kae2/README.md)
 
-2. Or install **kunpeng-gpc** and **kunpeng-gpc-devle** SDK
+2. Or install **kunpeng-gpc** and **kunpeng-gpc-devel** SDK
 
 ## Guidance
 1. Obtain the code.

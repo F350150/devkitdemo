@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import json
+import subprocess
 import time
 from common_util import subprocess_command, common_result_check_contain, ReadConfig
 
@@ -62,19 +64,40 @@ class DealDemo:
     def openstack_server_migrate(self):
         """live migration the VM"""
         print("Executing the Demo for VM migration demo.")
-        ssh_command = ['openstack','server migrate {} --live-migraation --host {} --shared-migration' \
-            '--os-compute-api-version 2.30'.format(self.vm_id_second,self.host_name1)]
-        subprocess_command(ssh_command)
-        # Check the VM status after live migration.
-        ssh_command = ['openstack', 'server', 'show', '{}'.format(self.vm_id_second)]
-        value = self.check_run_demo_status(ssh_command, "ACTIVE")
-        if "ACTIVE" in value:
-            print("  VM {} is alive after live migration.".format(self.vm_id_second))
-            print("  Succeeded in live migrating the second VM.")
-            return True, 'Succeeded in live migrating the second VM.'
-        else:
-            print("  Failed to live migrate the second VM. The migration timed out.")
-            return False, 'Failed to live migrate the second VM. The migration timed out.'
+        migrate_command = [
+            'openstack', '--os-compute-api-version', '2.30',
+            'server', 'migrate', '--live-migration',
+            '--host', self.host_name1, '--shared-migration', self.vm_id_second
+        ]
+        host_field = 'OS-EXT-SRV-ATTR:host'
+        show_command = [
+            'openstack', 'server', 'show', self.vm_id_second,
+            '-f', 'json', '-c', 'status', '-c', host_field
+        ]
+        try:
+            before = json.loads(subprocess.check_output(
+                show_command, universal_newlines=True))
+            source_host = before.get(host_field)
+            if not source_host or source_host == self.host_name1:
+                raise ValueError('Could not verify a distinct source host.')
+
+            subprocess.check_call(migrate_command)
+            for _ in range(20):
+                time.sleep(3)
+                current = json.loads(subprocess.check_output(
+                    show_command, universal_newlines=True))
+                if (current.get('status') == 'ACTIVE' and
+                        current.get(host_field) == self.host_name1):
+                    print("  VM {} is alive after live migration.".format(self.vm_id_second))
+                    print("  Succeeded in live migrating the second VM.")
+                    return True, 'Succeeded in live migrating the second VM.'
+        except (OSError, subprocess.CalledProcessError, ValueError) as err:
+            message = 'Failed to live migrate the second VM: {}'.format(err)
+            print("  " + message)
+            return False, message
+
+        print("  Failed to live migrate the second VM. The migration timed out.")
+        return False, 'Failed to live migrate the second VM. The migration timed out.'
 
     def nova_interface_detach(self):
         """hot remove the passthrough network port"""

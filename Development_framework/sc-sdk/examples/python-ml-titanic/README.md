@@ -20,7 +20,7 @@ python-ml-titanic是使用鲲鹏机密计算高级语言特性开发的python机
 1. 获取代码
 
     ```shell
-    git clone https://github.com/kunpengcompute/devkitdemo.git
+    git clone --branch devkitdemo-23.0.1 https://github.com/kunpengcompute/devkitdemo.git
     ```
 
 2. 进入到项目根路径

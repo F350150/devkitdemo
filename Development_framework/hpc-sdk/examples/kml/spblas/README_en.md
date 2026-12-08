@@ -30,7 +30,7 @@ There are multiple versions of KML_SPBLAS:
 2. Switch to the project root path.
 
    ```shell
-   cd /devkitdemo/Development_framework/hpc-sdk/examples/kml/spblas/
+   cd ./devkitdemo/Development_framework/hpc-sdk/examples/kml/spblas/
    ```
 
 3. Compile the demo.

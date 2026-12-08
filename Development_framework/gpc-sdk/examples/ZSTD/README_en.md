@@ -13,7 +13,7 @@ English | [简体中文](README.md)
 [Download](https://github.com/kunpengcompute/zstd)
 [Reference](https://github.com/kunpengcompute/zstd)
 
-2. Or install **kunpeng-gpc** and **kunpeng-gpc-devle** SDK
+2. Or install **kunpeng-gpc** and **kunpeng-gpc-devel** SDK
 
 ## Guidance
 
@@ -40,9 +40,13 @@ English | [简体中文](README.md)
 
 4. Run the demo.
 
+   Pass the file names as command-line arguments and the mode via standard input. Modes: 1 (compress), 2 (decompress), 3 (multiple-file compression), 4 (multiple-file decompression), and 5 (multiple-file dictionary compression).
+
    ```shell
-    ./zstd_demo file // select file
-    args // 1: compress 2: decompress 3: multiple compress 4: multiple decompress 5: multiple dictionary compress
+   # Compress the file
+   printf '1\n' | ./zstd_demo input.txt
+   # Decompress into memory
+   printf '2\n' | ./zstd_demo input.txt.zst
    ```
 
 5. Clean up the demo.

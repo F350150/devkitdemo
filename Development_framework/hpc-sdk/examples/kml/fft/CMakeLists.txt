@@ -43,12 +43,14 @@ link_directories(${KML_PATH}/lib)
 if(${FFT} STREQUAL "single")
     message(STATUS "The FFT version used by demo is: single.")
     # Find link library
-    find_library(KFFT kfftf HINTS ${KML_PATH}/lib)
+    find_library(KFFT_SINGLE kfftf HINTS ${KML_PATH}/lib)
+    set(KFFT ${KFFT_SINGLE})
     add_definitions(-DSINGLE)
 else()
     message(STATUS "The FFT version used by demo is: double.")
     # Find link library
-    find_library(KFFT kfft HINTS ${KML_PATH}/lib)
+    find_library(KFFT_DOUBLE kfft HINTS ${KML_PATH}/lib)
+    set(KFFT ${KFFT_DOUBLE})
 endif()
 
 # Set debug compilation option

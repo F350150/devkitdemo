@@ -109,7 +109,7 @@ int main()
 	FFT_EXECUTE_DFT(plan, in, out);
 
 	printf("FFT_PLAN_DFT_1D --> OutPut complex:\n");
-	PrintComplex(out, n[0] * n[1]);
+	PrintComplex(out, n[0]);
 
 	/*
 	 * Create a plan for the two-dimensional C2C transform of a single contiguous data sequence.

@@ -9,12 +9,12 @@ Make sure that the data compression SDK is installed on the environment, and bot
 ## Usage Guidance
 Step 1. Download Codes.
 ```sh
-$ git clone https://github.com/kunpengcompute/devkitdemo.git
+$ git clone --branch devkitdemo-23.0.1 https://github.com/kunpengcompute/devkitdemo.git
 ```
 
 Step 2. Change to Demo Directory.
 ```sh
-$ cd ./devkitdemo/Development_framework/dc-sdk/examples/erausre_code
+$ cd ./devkitdemo/Development_framework/dc-sdk/examples/erasure_code
 ```
 
 Step 3. Compile Demo.
